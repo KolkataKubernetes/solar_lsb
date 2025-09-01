@@ -70,6 +70,17 @@ for y in years:
     # distance to nearest boundary among ALL installed-by-y sites
     plss[colname] = plss['centroid'].apply(lambda p: p.distance(merged_bnd))
 
+# Create PLSS concat for transaction merge
+
+
+plss['concat'] = (
+    plss['SEC'].astype(str) + "." +
+    plss['TWP'].astype(str) + "N" + "." +
+    plss['RNG'].astype(str) +
+    plss['DIR_ALPHA']
+)
+
+
 # Save (drop geometry columns for CSV)
 plss_save = plss.drop(columns=['geometry', 'centroid']).copy()
 out_path = '/mnt/aae/users/imajumdar/solar/plss.csv'
